@@ -1,0 +1,299 @@
+<Page x:Class="MusicApp.Modules.MusicPlayerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Музыкальный проигрыватель"
+      Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="← Назад" Click="BackButton_Click"
+                        Padding="10,5" Margin="0,0,10,0"
+                        Background="{StaticResource PrimaryBrush}"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
+
+                <TextBlock Grid.Column="1" Text="Музыкальный проигрыватель"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="+ Добавить файлы" Click="AddFiles_Click"
+                            Padding="10,5" Margin="0,0,5,0"
+                            Background="{StaticResource AccentBrush}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                    <Button Content="+ Добавить папку" Click="AddFolder_Click"
+                            Padding="10,5"
+                            Background="{StaticResource AccentBrush}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="#E0E0E0" BorderThickness="1"
+                    CornerRadius="5" Padding="10" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Плейлисты" FontSize="16" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+
+                    <ListBox Grid.Row="1" x:Name="PlaylistsListBox"
+                             SelectionChanged="PlaylistsListBox_SelectionChanged"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" FontSize="14" Padding="5"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Grid.Row="2" Content="+ Новый плейлист" Click="CreatePlaylist_Click"
+                            Padding="8" Margin="0,10,0,0"
+                            Background="{StaticResource PrimaryBrush}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="#E0E0E0" BorderThickness="1"
+                        CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="SearchBox" Grid.Column="0"
+                                 TextChanged="SearchBox_TextChanged"
+                                 Padding="8"
+                                 FontSize="14"
+                                 BorderBrush="#E0E0E0"
+                                 BorderThickness="1">
+                            <TextBox.Resources>
+                                <Style TargetType="TextBox">
+                                    <Style.Triggers>
+                                        <Trigger Property="Text" Value="">
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <VisualBrush Stretch="None" AlignmentX="Left">
+                                                        <VisualBrush.Visual>
+                                                            <TextBlock Text="Поиск треков..." Foreground="Gray" Margin="5,0,0,0"/>
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Resources>
+                        </TextBox>
+
+                        <Button Grid.Column="1" Content="Очистить" Click="ClearSearch_Click"
+                                Padding="10,5" Margin="5,0,0,0"
+                                Background="{StaticResource PrimaryBrush}"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="#E0E0E0" BorderThickness="1"
+                        CornerRadius="5">
+                    <DataGrid x:Name="TracksDataGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              MouseDoubleClick="TracksDataGrid_MouseDoubleClick"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F0F0F0"
+                              RowBackground="White"
+                              AlternatingRowBackground="#FAFAFA">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Width="50" Binding="{Binding TrackId}"/>
+                            <DataGridTextColumn Header="Название" Width="*" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Исполнитель" Width="200" Binding="{Binding Artist}"/>
+                            <DataGridTextColumn Header="Альбом" Width="200" Binding="{Binding Album}"/>
+                            <DataGridTextColumn Header="Длительность" Width="100" Binding="{Binding DurationFormatted}"/>
+                        </DataGrid.Columns>
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Удалить из библиотеки" Click="DeleteTrack_Click"/>
+                                <MenuItem Header="Добавить в плейлист" x:Name="AddToPlaylistMenuItem"/>
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                    </DataGrid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="#E0E0E0" BorderThickness="0,1,0,0"
+                Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="CurrentTrackTitle" Text="Нет активного трека"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="CurrentTrackArtist" Text=""
+                                   FontSize="14"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <CheckBox x:Name="ShuffleCheckBox" Content="Shuffle"
+                                  Checked="ShuffleCheckBox_Changed"
+                                  Unchecked="ShuffleCheckBox_Changed"
+                                  Margin="0,0,15,0"
+                                  VerticalAlignment="Center"/>
+                        <CheckBox x:Name="RepeatCheckBox" Content="Repeat"
+                                  Checked="RepeatCheckBox_Changed"
+                                  Unchecked="RepeatCheckBox_Changed"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="CurrentTimeText" Grid.Column="0"
+                                   Text="00:00"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+
+                        <Slider x:Name="PositionSlider" Grid.Column="1"
+                                Minimum="0"
+                                Maximum="100"
+                                ValueChanged="PositionSlider_ValueChanged"
+                                VerticalAlignment="Center"/>
+
+                        <TextBlock x:Name="TotalTimeText" Grid.Column="2"
+                                   Text="00:00"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="⏮" Click="PreviousButton_Click"
+                                    Width="50" Height="50"
+                                    FontSize="20"
+                                    Margin="5"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+                            <Button x:Name="PlayPauseButton" Content="▶" Click="PlayPauseButton_Click"
+                                    Width="60" Height="60"
+                                    FontSize="24"
+                                    Margin="5"
+                                    Background="{StaticResource AccentBrush}"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+                            <Button Content="⏹" Click="StopButton_Click"
+                                    Width="50" Height="50"
+                                    FontSize="20"
+                                    Margin="5"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+                            <Button Content="⏭" Click="NextButton_Click"
+                                    Width="50" Height="50"
+                                    FontSize="20"
+                                    Margin="5"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock Text="🔊" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Slider x:Name="VolumeSlider"
+                                    Width="150"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    Value="50"
+                                    ValueChanged="VolumeSlider_ValueChanged"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
